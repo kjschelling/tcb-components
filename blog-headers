@@ -1,0 +1,334 @@
+
+//Style 
+/* ═══════════════════════════════════════
+   TCB — PAGE HERO & CATEGORY FILTER
+   New styles for blog + category pages.
+   Uses existing --tcb- tokens.
+   ═══════════════════════════════════════ */
+
+
+/* ──────────────────────────────────────
+   PAGE HERO
+   Shared layout for /blog and
+   /category/beauty/, /category/fashion/,
+   /category/la-life/ pages.
+   ────────────────────────────────────── */
+
+.tcb-page-hero {
+  padding: 100px 40px 72px;
+  position: relative;
+  overflow: hidden;
+}
+
+.tcb-page-hero__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* Champagne eyebrow with left rule */
+.tcb-page-hero__eyebrow {
+  font-family: var(--tcb-font-ui);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5em;
+  color: var(--tcb-champagne);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tcb-page-hero__eyebrow::before {
+  content: '';
+  width: 36px;
+  height: 1px;
+  background: var(--tcb-champagne);
+}
+
+/* Page title — large display font */
+.tcb-page-hero__title {
+  font-family: var(--tcb-font-display);
+  font-weight: 300;
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  line-height: 1.05;
+  color: var(--tcb-cream);
+  margin: 0 0 16px 0;
+}
+
+/* Italic accent inside title */
+.tcb-page-hero__title em {
+  font-style: italic;
+  color: var(--tcb-pop-pink);
+}
+
+/* Subtitle / description */
+.tcb-page-hero__desc {
+  font-family: var(--tcb-font-body);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--tcb-rose);
+  max-width: 520px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+
+/* ──────────────────────────────────────
+   HERO GRADIENT VARIANTS
+   Each page gets its own ambient glow.
+   ────────────────────────────────────── */
+
+/* Blog — /blog */
+.tcb-page-hero--blog {
+  background:
+    radial-gradient(ellipse at 30% 60%,
+      rgba(139,30,47,0.2), transparent 50%),
+    radial-gradient(ellipse at 80% 20%,
+      rgba(92,26,38,0.15), transparent 45%);
+}
+
+/* Beauty — /category/beauty/ */
+.tcb-page-hero--beauty {
+  background:
+    radial-gradient(ellipse at 60% 40%,
+      rgba(196,122,134,0.2), transparent 50%),
+    radial-gradient(ellipse at 20% 80%,
+      rgba(245,225,227,0.06), transparent 40%);
+}
+
+/* Fashion — /category/fashion/ */
+.tcb-page-hero--fashion {
+  background:
+    radial-gradient(ellipse at 40% 30%,
+      rgba(92,26,38,0.3), transparent 50%),
+    radial-gradient(ellipse at 80% 70%,
+      rgba(212,169,96,0.08), transparent 40%);
+}
+
+/* LA Life — /category/la-life/ */
+.tcb-page-hero--la {
+  background:
+    radial-gradient(ellipse at 70% 50%,
+      rgba(212,169,96,0.15), transparent 50%),
+    radial-gradient(ellipse at 20% 30%,
+      rgba(139,30,47,0.15), transparent 45%);
+}
+
+
+/* ──────────────────────────────────────
+   CATEGORY STATS
+   Article count on category heroes.
+   ────────────────────────────────────── */
+
+.tcb-page-hero__stats {
+  display: flex;
+  gap: 32px;
+  margin-top: 28px;
+}
+
+.tcb-page-hero__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tcb-page-hero__stat-num {
+  font-family: var(--tcb-font-display);
+  font-size: 1.6rem;
+  font-weight: 300;
+  color: var(--tcb-cream);
+}
+
+.tcb-page-hero__stat-label {
+  font-family: var(--tcb-font-ui);
+  font-size: 0.52rem;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--tcb-rose-muted);
+}
+
+
+/* ──────────────────────────────────────
+   CATEGORY FILTER STRIP
+   Horizontal nav below the hero.
+   Links to /blog, /category/beauty/, etc.
+   ────────────────────────────────────── */
+
+.tcb-cat-nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px 48px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+	justify-content: center;
+}
+
+/* Default link pill */
+.tcb-cat-nav__link {
+  font-family: var(--tcb-font-ui);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--tcb-rose);
+  padding: 10px 22px;
+  border: 1px solid var(--tcb-border);
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.tcb-cat-nav__link:hover {
+  border-color: var(--tcb-rose);
+  color: var(--tcb-cream);
+}
+
+/* Active state — cherry fill */
+.tcb-cat-nav__link--active {
+  background: var(--tcb-cherry);
+  border-color: var(--tcb-cherry);
+  color: var(--tcb-cream);
+}
+
+
+/* ──────────────────────────────────────
+   RESPONSIVE
+   ────────────────────────────────────── */
+
+@media (max-width: 900px) {
+  .tcb-page-hero {
+    padding: 80px 24px 56px;
+  }
+  .tcb-cat-nav {
+    padding: 0 24px 32px;
+  }
+}
+
+@media (max-width: 500px) {
+  .tcb-cat-nav {
+    gap: 6px;
+  }
+  .tcb-cat-nav__link {
+    padding: 8px 16px;
+    font-size: 0.56rem;
+  }
+}
+
+
+//HTML
+
+//blog hero 
+
+<section class="tcb-page-hero tcb-page-hero--blog" aria-label="Blog page header">
+  <div class="tcb-page-hero__inner">
+    <p class="tcb-page-hero__eyebrow">The Journal</p>
+    <h1 class="tcb-page-hero__title">All <em>stories</em></h1>
+    <p class="tcb-page-hero__desc">Beauty routines, fashion takes, LA recs, and everything in between — newest first, no filter.</p>
+  </div>
+</section>
+
+<nav class="tcb-cat-nav" aria-label="Category filter">
+  <a href="/blog" class="tcb-cat-nav__link tcb-cat-nav__link--active">All</a>
+  <a href="/blog/beauty/" class="tcb-cat-nav__link">Beauty</a>
+  <a href="/blog/fashion/" class="tcb-cat-nav__link">Fashion</a>
+  <a href="/blog/la-life/" class="tcb-cat-nav__link">LA Life</a>
+  <a href="/blog/modeling/" class="tcb-cat-nav__link">Modeling</a>
+  <a href="/blog/spotlight/" class="tcb-cat-nav__link tcb-cat-nav__link">Spotlight</a>
+</nav>
+
+
+//blog hero - spotlight 
+
+<section class="tcb-page-hero tcb-page-hero--spotlight" aria-label="Spotlight category header">
+  <div class="tcb-page-hero__inner">
+    <p class="tcb-page-hero__eyebrow">Category</p>
+    <h1 class="tcb-page-hero__title">☼ <em>Spotlight</em></h1>
+    <p class="tcb-page-hero__desc">Highlighting the creatives, entrepreneurs, and culture-makers doing cool things across Los Angeles — the people worth knowing about.</p>
+  </div>
+</section>
+
+<nav class="tcb-cat-nav" aria-label="Category filter">
+  <a href="/blog" class="tcb-cat-nav__link">All</a>
+  <a href="/blog/beauty/" class="tcb-cat-nav__link">Beauty</a>
+  <a href="/blog/fashion/" class="tcb-cat-nav__link">Fashion</a>
+  <a href="/blog/la-life/" class="tcb-cat-nav__link">LA Life</a>
+  <a href="/blog/modeling/" class="tcb-cat-nav__link">Modeling</a>
+  <a href="/blog/spotlight/" class="tcb-cat-nav__link tcb-cat-nav__link--active">Spotlight</a>
+</nav>
+
+//blog hero - beauty
+
+<section class="tcb-page-hero tcb-page-hero--beauty" aria-label="Beauty category header">
+  <div class="tcb-page-hero__inner">
+    <p class="tcb-page-hero__eyebrow">Category</p>
+    <h1 class="tcb-page-hero__title">◐ <em>Beauty</em></h1>
+    <p class="tcb-page-hero__desc">Skincare routines, honest product reviews, and the real-talk beauty advice I wish someone gave me sooner.</p>
+  </div>
+</section>
+
+<nav class="tcb-cat-nav" aria-label="Category filter">
+  <a href="/blog" class="tcb-cat-nav__link">All</a>
+  <a href="/blog/beauty/" class="tcb-cat-nav__link tcb-cat-nav__link--active">Beauty</a>
+  <a href="/blog/fashion/" class="tcb-cat-nav__link">Fashion</a>
+  <a href="/blog/la-life/" class="tcb-cat-nav__link">LA Life</a>
+  <a href="/blog/modeling/" class="tcb-cat-nav__link">Modeling</a>
+  <a href="/blog/spotlight/" class="tcb-cat-nav__link tcb-cat-nav__link">Spotlight</a>
+</nav>
+
+//blog hero - fashion
+
+<section class="tcb-page-hero tcb-page-hero--fashion" aria-label="Fashion category header">
+  <div class="tcb-page-hero__inner">
+    <p class="tcb-page-hero__eyebrow">Category</p>
+    <h1 class="tcb-page-hero__title">◈ <em>Fashion</em></h1>
+    <p class="tcb-page-hero__desc">Style notes, trend takes, outfit files, and the pieces worth investing in — from someone who actually wears them on set.</p>
+  </div>
+</section>
+
+<nav class="tcb-cat-nav" aria-label="Category filter">
+  <a href="/blog" class="tcb-cat-nav__link">All</a>
+  <a href="/blog/beauty/" class="tcb-cat-nav__link">Beauty</a>
+  <a href="/blog/fashion/" class="tcb-cat-nav__link tcb-cat-nav__link--active">Fashion</a>
+  <a href="/blog/la-life/" class="tcb-cat-nav__link">LA Life</a>
+  <a href="/blog/modeling" class="tcb-cat-nav__link">Modeling</a>
+  <a href="/blog/spotlight/" class="tcb-cat-nav__link tcb-cat-nav__link">Spotlight</a>
+</nav>
+
+//blog hero - la life
+
+<section class="tcb-page-hero tcb-page-hero--la" aria-label="LA Life category header">
+  <div class="tcb-page-hero__inner">
+    <p class="tcb-page-hero__eyebrow">Category</p>
+    <h1 class="tcb-page-hero__title">☼ <em>LA Life</em></h1>
+    <p class="tcb-page-hero__desc">Cafés, hikes, hidden gems, farmer's market hauls, and everything about navigating this city like you actually live here.</p>
+  </div>
+</section>
+
+<nav class="tcb-cat-nav" aria-label="Category filter">
+  <a href="/blog" class="tcb-cat-nav__link">All</a>
+  <a href="/blog/beauty/" class="tcb-cat-nav__link">Beauty</a>
+  <a href="/blog/fashion/" class="tcb-cat-nav__link">Fashion</a>
+  <a href="/blog/la-life/" class="tcb-cat-nav__link tcb-cat-nav__link--active">LA Life</a>
+  <a href="/blog/modeling" class="tcb-cat-nav__link">Modeling</a>
+  <a href="/blog/spotlight/" class="tcb-cat-nav__link tcb-cat-nav__link">Spotlight</a>
+</nav>
+
+//blog hero - modeling
+
+<section class="tcb-page-hero tcb-page-hero--modeling" aria-label="Modeling category header">
+  <div class="tcb-page-hero__inner">
+    <p class="tcb-page-hero__eyebrow">Category</p>
+    <h1 class="tcb-page-hero__title">✦ <em>Modeling</em></h1>
+    <p class="tcb-page-hero__desc">Castings, industry real talk, portfolio tips, and what it's actually like building a modeling career in LA — unfiltered.</p>
+  </div>
+</section>
+
+<nav class="tcb-cat-nav" aria-label="Category filter">
+  <a href="/blog" class="tcb-cat-nav__link">All</a>
+  <a href="/blog/beauty/" class="tcb-cat-nav__link">Beauty</a>
+  <a href="/blog/fashion/" class="tcb-cat-nav__link">Fashion</a>
+  <a href="/blog/la-life/" class="tcb-cat-nav__link">LA Life</a>
+  <a href="/blog/modeling/" class="tcb-cat-nav__link tcb-cat-nav__link--active">Modeling</a>
+  <a href="/blog/spotlight/" class="tcb-cat-nav__link tcb-cat-nav__link">Spotlight</a>
+</nav>
